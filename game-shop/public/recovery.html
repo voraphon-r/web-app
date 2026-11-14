@@ -4,6 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer"><title>รีเซ็ตรหัสผ่าน · Game-Shop</title>
 <style>*{box-sizing:border-box}body{font-family:Tahoma,sans-serif;background:#f5f6fb;color:#1d2233;margin:0;padding:32px 16px}.panel{max-width:520px;margin:auto;background:white;border:1px solid #e4e6ef;border-radius:18px;padding:24px}h1{font-size:24px}label{display:block;margin:18px 0 8px}input,button{font:inherit;width:100%;padding:13px;border-radius:10px;border:1px solid #d5d8e1}button{background:#6d28d9;color:white;border:0;margin-top:20px;cursor:pointer}button:disabled{opacity:.5;cursor:default}a{color:#6d28d9}.msg{line-height:1.6;overflow-wrap:anywhere}.err{color:#b91c1c}[hidden]{display:none!important}</style>
+<link rel="stylesheet" href="./password-visibility.css">
 </head>
 <body><main class="panel">
 <h1>รีเซ็ตรหัสผ่าน Game-Shop</h1>
@@ -11,8 +12,14 @@
 <label for="email">อีเมล</label><input id="email" type="email" autocomplete="email" required>
 <button id="requestBtn" type="submit">ส่งลิงก์รีเซ็ตรหัสผ่าน</button></form>
 <form id="updateForm" hidden><p>ตั้งรหัสผ่านใหม่ของคุณเอง ไม่ต้องส่งรหัสผ่านให้ผู้อื่น</p>
-<label for="newPassword">รหัสผ่านใหม่ (อย่างน้อย 8 ตัวอักษร)</label><input id="newPassword" type="password" minlength="8" autocomplete="new-password" required>
-<label for="confirmPassword">ยืนยันรหัสผ่านใหม่</label><input id="confirmPassword" type="password" minlength="8" autocomplete="new-password" required>
+<label for="newPassword">รหัสผ่านใหม่ (อย่างน้อย 8 ตัวอักษร)</label><div class="password-field">
+          <input id="newPassword" type="password" minlength="8" autocomplete="new-password" required>
+          <button class="password-toggle" type="button" hidden aria-controls="newPassword" aria-label="แสดงรหัสผ่านใหม่" data-password-label="รหัสผ่านใหม่"><span aria-hidden="true">👁</span></button>
+        </div>
+<label for="confirmPassword">ยืนยันรหัสผ่านใหม่</label><div class="password-field">
+          <input id="confirmPassword" type="password" minlength="8" autocomplete="new-password" required>
+          <button class="password-toggle" type="button" hidden aria-controls="confirmPassword" aria-label="แสดงรหัสผ่านยืนยัน" data-password-label="รหัสผ่านยืนยัน"><span aria-hidden="true">👁</span></button>
+        </div>
 <button id="updateBtn" type="submit">บันทึกรหัสผ่านใหม่</button></form>
 <p class="msg" id="message" role="status" aria-live="polite"></p><p><a href="/">กลับหน้าเข้าสู่ระบบ</a></p>
 </main>
@@ -54,4 +61,5 @@ $('updateForm').addEventListener('submit',async ev=>{
  }catch(error){message('ตั้งรหัสผ่านไม่ได้ รหัสใหม่อาจไม่ผ่านเงื่อนไขหรือเหมือนเดิม หากลิงก์หมดอายุให้ขอลิงก์ใหม่',true)}
  finally{busy=false;$('updateBtn').disabled=false}
 });
-</script></body></html>
+</script><script src="./password-visibility.js"></script>
+</body></html>

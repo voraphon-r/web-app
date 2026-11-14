@@ -112,6 +112,7 @@
     .past .amt .c { color: var(--cash); font-weight: 600; }
     .past .amt .tf { color: var(--tf); font-weight: 600; }
   </style>
+<link rel="stylesheet" href="./password-visibility.css">
 </head>
 <body>
   <div class="wrap">
@@ -132,7 +133,10 @@
         <label class="f" for="email">อีเมล</label>
         <input class="in" id="email" type="email" autocomplete="username" required>
         <label class="f" for="password">รหัสผ่าน</label>
-        <input class="in" id="password" type="password" autocomplete="current-password" required>
+        <div class="password-field">
+          <input class="in" id="password" type="password" autocomplete="current-password" required>
+          <button class="password-toggle" type="button" hidden aria-controls="password" aria-label="แสดงรหัสผ่าน" data-password-label="รหัสผ่าน"><span aria-hidden="true">👁</span></button>
+        </div>
         <button class="btn primary" type="submit" id="loginBtn">เข้าสู่ระบบ</button>
         <div class="msg err" id="loginMsg"></div>
         <p><a class="link" href="/recovery.html">ลืมรหัสผ่าน / ตั้งรหัสผ่านใหม่</a></p>
@@ -611,5 +615,6 @@
       if (['INITIAL_SESSION', 'SIGNED_IN', 'SIGNED_OUT'].includes(event)) setTimeout(() => onSession(session), 0);
     });
   </script>
+<script src="./password-visibility.js"></script>
 </body>
 </html>
