@@ -1,12 +1,10 @@
 # Web_App
 
-To-do web app (formerly `todo-app`). Live at https://todo.voraphon.com
+Small web apps with a Supabase backend. The old To-do app (todo.voraphon.com) was removed on 2026-12-12.
 
-- App: `public/index.html` (single file, Supabase backend)
-- Database changes: `supabase/migrations/`
-- Plan and open items: `NEXT-STEPS.md`
-- Deploy: upload only the `public/` folder to Netlify
+- Plan and open items: `NEXT-STEPS.md` (the To-do parts are historical)
 
-## Other apps in this repo
+## Apps in this repo
 
 - `kungten-order/`: group food ordering (open access, Supabase realtime, schema `kungten_order`). See `kungten-order/README.md`
+- `tierlist/`: single-page tier list maker. See `tierlist/README.md`
